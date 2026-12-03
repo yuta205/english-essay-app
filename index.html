@@ -1,0 +1,1281 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="ja"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;高校生向け英作文添削Webアプリ&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap" rel="stylesheet" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tailwind.config = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>theme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>extend: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fontFamily: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>en: ['Inter', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>colors: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>brand: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>50: '#eef2ff',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>100: '#e0e7ff',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>500: '#4f46e5',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>600: '#4338ca',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>700: '#3730a3',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: 'Noto Sans JP', 'Inter', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background-color: #f1f5f9;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #0f172a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-tap-highlight-color: transparent;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.en-text {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: 'Inter', 'Noto Sans JP', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.no-scrollbar::-webkit-scrollbar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.no-scrollbar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-ms-overflow-style: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>scrollbar-width: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="min-h-screen flex justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Mobile-first centered container (max-w-480px) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="app" class="w-full max-w-[480px] min-h-screen bg-slate-50 shadow-xl flex flex-col border-x border-slate-200/80"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Top Header --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3.5 flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-2.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>EN</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h1 class="text-base font-bold text-slate-900 leading-tight"&gt;英作文添削アプリ&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="text-[11px] text-slate-500"&gt;10点満点（内容4・構造文法6）スマホ添削&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;span id="modeBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>試作デモモード</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Main Scrollable Content --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;main class="flex-1 px-4 py-4 space-y-4 pb-10"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Collapsible Gemini API Key Drawer --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>id="apiDrawerToggle"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>aria-expanded="false"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-50 transition"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="inline-block w-2 h-2 rounded-full bg-indigo-500"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-bold text-slate-700"&gt;Gemini APIキー設定（任意）&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;svg id="apiChevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="apiDrawerBody" class="hidden px-4 pb-4 pt-1 border-t border-slate-100 space-y-2.5 bg-slate-50/60"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="text-[11px] text-slate-600 leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Gemini APIキーを設定すると実AI採点と画像手書きOCRが動作します。未入力でも内蔵の採点・判読ロジックで試せます。</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="flex gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type="password"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>id="apiKeyInput"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>placeholder="AIzaSy...（任意・ローカル保存）"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>class="flex-1 text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>id="clearApiKeyBtn"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition shrink-0"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>クリア</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p id="apiStatusText" class="text-[11px] text-slate-500"&gt;現在：APIキー未設定（試作デモモードで稼働中）&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Past Correction History Bar (No class/number) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;section id="historySection" class="hidden bg-white rounded-2xl border border-slate-200 p-3 shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between mb-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs font-bold text-slate-700"&gt;過去の添削履歴&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button type="button" id="clearHistoryBtn" class="text-[11px] text-slate-400 hover:text-rose-600 transition"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>履歴を削除</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="historyList" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Section 1: Assignment Setup --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-bold"&gt;1&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>課題の設定</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Prompt Question --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="promptInput" class="block text-xs font-semibold text-slate-700 mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>課題の問い（英文の設問）&lt;span class="text-rose-500"&gt;*&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;textarea</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>id="promptInput"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>rows="2"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>placeholder="例：Should high school students use smartphones during school hours?"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>class="w-full en-text text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;Should high school students use smartphones during school hours?&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Essay Type Selector --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="essayTypeSelect" class="block text-xs font-semibold text-slate-700 mb-1"&gt;課題の種類&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;select</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>id="essayTypeSelect"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="自動判別（問いから判断）" selected&gt;自動判別（問いから判断）&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="意見型"&gt;意見型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="賛否の伴う意見型"&gt;賛否の伴う意見型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="説明・描写型"&gt;説明・描写型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="グラフ説明型"&gt;グラフ説明型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="比較型"&gt;比較型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="対比型"&gt;対比型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="原因・結果型"&gt;原因・結果型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="問題解決型"&gt;問題解決型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="経験・物語型"&gt;経験・物語型&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Optional Word Count / Custom Checks --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="extraNotesInput" class="block text-xs font-semibold text-slate-700 mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>語数指定・追加の確認事項（任意）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type="text"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>id="extraNotesInput"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>placeholder="例：60〜80語程度、理由を2つ挙げること"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Section 2: Student Answer Input --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-bold"&gt;2&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>解答の入力・画像読取</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span id="wordCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0 語</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- One-Tap Sample Answer Presets (Sets prompt, type, and essay) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="text-[11px] font-semibold text-slate-500 mb-1.5"&gt;ワンタップで試せるサンプル解答プリセット：&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="grid grid-cols-1 gap-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>data-preset="preset1"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>class="preset-btn w-full text-left px-3 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100/70 transition flex items-center justify-between"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs font-semibold text-indigo-900"&gt;プリセット1：賛否の伴う意見型（校内スマホ）&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-[11px] text-indigo-600 font-medium"&gt;セット →&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>data-preset="preset2"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>class="preset-btn w-full text-left px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition flex items-center justify-between"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs font-semibold text-emerald-900"&gt;プリセット2：原因・結果型（睡眠不足）&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-[11px] text-emerald-700 font-medium"&gt;セット →&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>data-preset="preset3"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>class="preset-btn w-full text-left px-3 py-2.5 rounded-xl border border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition flex items-center justify-between"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs font-semibold text-amber-900"&gt;プリセット3：自動判別・問いにややズレた解答&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-[11px] text-amber-700 font-medium"&gt;セット →&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Essay Textarea --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="essayTextarea" class="block text-xs font-semibold text-slate-700 mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>英文入力欄</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;textarea</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>id="essayTextarea"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>rows="6"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>placeholder="ここに英作文を入力するか、カメラ・写真からノート画像を読み込んでください..."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>class="w-full en-text text-sm leading-relaxed p-3 rounded-xl border border-slate-300 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Smartphone Camera / Photo Input with Automatic Handwriting Transcription on Selection --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="pt-1 border-t border-slate-100 space-y-2.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for="photoInput"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>class="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-3.5 py-3 rounded-xl border border-dashed border-indigo-400 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs font-bold transition"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span&gt;カメラ撮影・写真から画像を選択して読み取る&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" /&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- Image Preview Box --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div id="imagePreviewContainer" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="text-[11px] font-semibold text-slate-600"&gt;選択画像のプレビュー&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button type="button" id="removeImageBtn" class="text-[11px] text-rose-600 font-semibold hover:underline"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>画像を削除</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;img id="imagePreview" src="" alt="選択された答案画像" class="w-full max-h-48 object-contain rounded-lg bg-white border border-slate-200" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p id="ocrStatusText" class="text-[11px] text-slate-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>※画像選択時に手書き英文を判読し、スペルや文法を勝手に直さずそのまま英文欄へ反映します。</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Main Grade Button --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>id="gradeSubmitBtn"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span&gt;採点・添削を実行する（10点満点）&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Inline Message Banner (No alert() used) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="messageBanner" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold border"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Loading Indicator --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="loadingBox" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm text-center space-y-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="inline-block w-7 h-7 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p id="loadingText" class="text-sm font-bold text-slate-800"&gt;添削・採点を作成中...&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-xs text-slate-500"&gt;問いへの適合度・論理構成・文法を確認しています&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Section 3: Grading &amp; Correction Output (Strictly 5 items) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;section id="resultSection" class="hidden space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="resultCard" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- Top Copy Bar --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between border-b border-slate-100 pb-2.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-bold text-slate-500 tracking-wide"&gt;添削結果&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type="button"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>id="copyResultBtn"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span id="copyBtnLabel"&gt;結果をコピー&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- 1. 評価 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 space-y-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p id="resAutoDetectedLabel" class="hidden text-xs font-bold text-indigo-700"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="text-sm sm:text-base font-extrabold text-slate-900"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>評価：&lt;span id="resTotalScore" class="text-2xl text-indigo-600"&gt;&lt;/span&gt;/10（内容：&lt;span id="resContentScore" class="text-indigo-700"&gt;&lt;/span&gt;/4、構造・文法：&lt;span id="resStructureScore" class="text-indigo-700"&gt;&lt;/span&gt;/6）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- 2. 【原文】※赤字＝誤り箇所（括弧内→修正案） --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="space-y-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xs font-bold text-slate-800"&gt;【原文】※赤字＝誤り箇所（括弧内→修正案）&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="resOriginalAnnotated" class="en-text text-sm leading-relaxed p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- 3. 【修正版】 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="space-y-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xs font-bold text-slate-800"&gt;【修正版】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="resRevised" class="en-text text-sm leading-relaxed p-3.5 rounded-xl bg-blue-50/60 border border-blue-200/80 font-medium" style="color: #0044CC;"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- 4. 【問いへの適合度】 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="space-y-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xs font-bold text-slate-800"&gt;【問いへの適合度】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="resFitComment" class="text-xs sm:text-sm leading-relaxed p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70 text-slate-800 whitespace-pre-line"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- 5. 【主な改善点】 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="space-y-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xs font-bold text-slate-800"&gt;【主な改善点】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ol id="resImprovements" class="text-xs sm:text-sm leading-relaxed p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 space-y-1.5 list-decimal list-inside"&gt;&lt;/ol&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;!-- 6. 【コメント】 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="space-y-1.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xs font-bold text-slate-800"&gt;【コメント】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p id="resEncouragement" class="text-sm font-bold leading-snug" style="color: #800080;"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(function () {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>"use strict";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Storage Keys &amp; Sample Presets</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const STORAGE_KEYS = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>API_KEY: "hs_en_grader_api_key_v1",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>HISTORY: "hs_en_grader_history_v1"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const PRESETS = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>preset1: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>prompt: "Should high school students use smartphones during school hours?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>essayType: "賛否の伴う意見型",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>extraNotes: "賛成・反対の立場をはっきり書き、理由を1つ以上挙げること",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>essay:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>"I think high school students should not use smartphones during school hours. First, many student look at their phone in class and cannot concentrate on study. Second, students may send message secretly instead of talking with friends at break time. For these reason, school should keep smartphones in bags during class."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>preset2: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>prompt: "Why do many high school students suffer from lack of sleep?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>essayType: "原因・結果型",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>extraNotes: "原因と結果のつながりを分かりやすく書くこと",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>essay:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>"Many high school student do not get enough sleep because they stay up late watching videos or playing games. As a result, they feel very sleepy in the morning and sometimes miss breakfast. Therefore, managing night time is important for health."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>preset3: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>prompt: "What is the most important skill for high school students to learn today?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>essayType: "自動判別（問いから判断）",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>extraNotes: "",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>essay:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>"Last summer I went to Okinawa with my family. The sea was very blue and we ate delicious pineapple. It was a really fun trip."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const HANDWRITING_DEMO_SAMPLES = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"I think high school students should not use smartphones during school hours. First, many student look at their phone in class and cannot concentrate on study. So, students should not use them at school.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"I agree that part-time jobs are helpful for high school student. We can learn how to work with other people and save money. However, we must not work too late at night."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// DOM References</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const els = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>modeBadge: document.getElementById("modeBadge"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>apiDrawerToggle: document.getElementById("apiDrawerToggle"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>apiChevron: document.getElementById("apiChevron"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>apiDrawerBody: document.getElementById("apiDrawerBody"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>apiKeyInput: document.getElementById("apiKeyInput"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>clearApiKeyBtn: document.getElementById("clearApiKeyBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>apiStatusText: document.getElementById("apiStatusText"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>historySection: document.getElementById("historySection"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>historyList: document.getElementById("historyList"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>clearHistoryBtn: document.getElementById("clearHistoryBtn"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>promptInput: document.getElementById("promptInput"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>essayTypeSelect: document.getElementById("essayTypeSelect"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>extraNotesInput: document.getElementById("extraNotesInput"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>wordCountBadge: document.getElementById("wordCountBadge"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>essayTextarea: document.getElementById("essayTextarea"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>photoInput: document.getElementById("photoInput"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>imagePreviewContainer: document.getElementById("imagePreviewContainer"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>imagePreview: document.getElementById("imagePreview"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>removeImageBtn: document.getElementById("removeImageBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ocrStatusText: document.getElementById("ocrStatusText"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>gradeSubmitBtn: document.getElementById("gradeSubmitBtn"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>messageBanner: document.getElementById("messageBanner"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loadingBox: document.getElementById("loadingBox"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loadingText: document.getElementById("loadingText"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resultSection: document.getElementById("resultSection"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>copyResultBtn: document.getElementById("copyResultBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>copyBtnLabel: document.getElementById("copyBtnLabel"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resAutoDetectedLabel: document.getElementById("resAutoDetectedLabel"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resTotalScore: document.getElementById("resTotalScore"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resContentScore: document.getElementById("resContentScore"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resStructureScore: document.getElementById("resStructureScore"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resOriginalAnnotated: document.getElementById("resOriginalAnnotated"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resRevised: document.getElementById("resRevised"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resFitComment: document.getElementById("resFitComment"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resImprovements: document.getElementById("resImprovements"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resEncouragement: document.getElementById("resEncouragement")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Application State</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const state = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>apiKey: "",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ocrCounter: 0,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>history: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>currentResult: null</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Persistence &amp; Utility Helpers</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function loadPersistedState() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (savedKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>state.apiKey = savedKey;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>els.apiKeyInput.value = savedKey;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (_e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Ignore storage restrictions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const rawHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (rawHistory) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const parsed = JSON.parse(rawHistory);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (Array.isArray(parsed)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>state.history = parsed.slice(0, 15);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (_e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>state.history = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function saveHistory() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history.slice(0, 15)));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (_e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Ignore storage quota errors</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function countWords(text) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cleaned = (text || "").trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!cleaned) return 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return cleaned.split(/\s+/).filter(Boolean).length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function updateWordCount() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const wc = countWords(els.essayTextarea.value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.wordCountBadge.textContent = `${wc} 語`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function showMessage(msg, type = "error") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.messageBanner.classList.remove(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"hidden",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"bg-rose-50",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"text-rose-800",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"border-rose-200",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"bg-emerald-50",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"text-emerald-800",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"border-emerald-200"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (type === "success") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.messageBanner.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.messageBanner.classList.add("bg-rose-50", "text-rose-800", "border-rose-200");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.messageBanner.textContent = msg;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function hideMessage() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.messageBanner.classList.add("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.messageBanner.textContent = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function syncModeBadge() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const hasKey = state.apiKey.trim().length &gt; 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (hasKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.modeBadge.textContent = "Gemini AI 連携中";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.modeBadge.className = "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.apiStatusText.textContent = "現在：Gemini APIキー設定済み（実AI採点・手書きOCRが有効）";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.modeBadge.textContent = "試作デモモード";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.modeBadge.className = "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.apiStatusText.textContent = "現在：APIキー未設定（試作デモモードで稼働中）";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function detectEssayTypeFromPrompt(promptText) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const p = (promptText || "").toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(should|agree|disagree|pros and cons|for or against)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "賛否の伴う意見型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(why|cause|effect|result|suffer from|lead to)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "原因・結果型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(solve|problem|solution|address|issue|prevent)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "問題解決型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(graph|chart|table|figure|data|percent)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "グラフ説明型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(compare|similar|difference|both)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "比較型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(contrast|whereas|while|on the other hand|unlike)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "対比型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(experience|story|memory|trip|event|happened)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "経験・物語型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/\b(describe|explain what|looks like|characteristic)\b/.test(p)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return "説明・描写型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return "意見型";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function getTypeChecklistSummary(type) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const checklists = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"意見型": "問いへの直接回答・明確な Topic sentence・主張・具体例・まとめ",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"賛否の伴う意見型": "冒頭での賛否明示・理由分け・具体例や根拠・立場の一貫性・まとめでの再提示",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"説明・描写型": "問いへの直接回答・対象の明示・具体的な特徴・論理的な順序・まとめ",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"グラフ説明型": "グラフ主題の提示・目立つ傾向・正確な数値引用・適切な増減比較表現（increase, decrease など）・考察",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"比較型": "問いへの直接回答・比較対象の明示・共通点と相違点・同じ観点での比較・結論",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"対比型": "問いへの直接回答・対比対象の明示・際立つ相違点・同じ観点での対比・適切な対比接続表現（while, whereas など）・結論",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"原因・結果型": "問いへの直接回答・現象の明示・具体的な原因または結果・論理的な因果関係・適切な因果表現（because, as a result, lead to など）・まとめ",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"問題解決型": "問いへの直接回答・問題の明示・原因や背景・具体的な解決策・効果や実現可能性・まとめ",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"経験・物語型": "問いへの直接回答・状況（いつ・どこで・誰が）・時系列の分かりやすさ・時制の一貫性・学びや気持ちのまとめ"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return checklists[type] || checklists["意見型"];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>async function fetchWithRetry(url, payload, maxRetries = 3) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let delay = 1000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let attempt = 0; attempt &lt;= maxRetries; attempt++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const response = await fetch(url, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>method: "POST",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>headers: { "Content-Type": "application/json" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>body: JSON.stringify(payload)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (response.status === 429 || response.status &gt;= 500) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>if (attempt &lt; maxRetries) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>await new Promise((r) =&gt; setTimeout(r, delay));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>delay *= 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>continue;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!response.ok) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const errData = await response.json().catch(() =&gt; ({}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>throw new Error(errData?.error?.message || `APIエラー (${response.status})`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return await response.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (attempt &lt; maxRetries) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>await new Promise((r) =&gt; setTimeout(r, delay));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>delay *= 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>continue;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>throw err;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Local / Demo Grader &amp; OCR (Works Offline or Without API Key)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function runLocalGrader({ prompt, selectedType, extraNotes, essay }) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const isAuto = selectedType === "自動判別（問いから判断）";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const resolvedType = isAuto ? detectEssayTypeFromPrompt(prompt) : selectedType;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const normalizedEssay = essay.trim().replace(/\s+/g, " ");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Grammar &amp; structure error rules (spelling errors are NOT penalized)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const errorRules = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>match: /\bmany student\b/i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: "many students",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>note: "many の後ろには可算名詞の複数形（many students）を使います。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>match: /\btheir phone\b/i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: "their phones",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>note: "複数の生徒が持つスマホなので複数形（their phones）が自然です。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>match: /\bsend message\b/i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: "send messages",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>note: "message は可算名詞なので複数形（messages）や a message にしましょう。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>match: /\bfor these reason\b/i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: "for these reasons",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>note: "these の後ろは複数形（for these reasons）にします。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>match: /\bhigh school student\b/i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: "high school students",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>note: "一般論を述べるときは複数形（high school students）にすると自然です。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>match: /\bnite time\b|\bnight time\b/i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: "nighttime",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>note: "夜間の時間帯を表すときは nighttime（または at night）とすると自然です。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const matches = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const rule of errorRules) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const regex = new RegExp(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>rule.match.source,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>rule.match.flags.includes("g") ? rule.match.flags : rule.match.flags + "g"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>let m;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>while ((m = regex.exec(normalizedEssay)) !== null) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const start = m.index;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const end = start + m[0].length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const overlaps = matches.some((existing) =&gt; start &lt; existing.end &amp;&amp; end &gt; existing.start);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!overlaps) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>matches.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>start,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>end,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>original: m[0],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>fix: rule.fix,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>note: rule.note</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>matches.sort((a, b) =&gt; a.start - b.start);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const segments = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let cursor = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const item of matches) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (item.start &gt; cursor) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>segments.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>text: normalizedEssay.slice(cursor, item.start),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>isError: false,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>fix: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>segments.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text: item.original,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isError: true,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: item.fix</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>cursor = item.end;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (cursor &lt; normalizedEssay.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>segments.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text: normalizedEssay.slice(cursor),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isError: false,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fix: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Relevance &amp; checklist evaluation</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const stopWords = new Set([</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"should", "high", "school", "students", "what", "most", "important",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"many", "from", "with", "that", "have", "they", "them", "when", "where", "your"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const promptKeywords = prompt</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.toLowerCase()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.replace(/[^a-z\s]/g, " ")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.split(/\s+/)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.filter((w) =&gt; w.length &gt;= 4 &amp;&amp; !stopWords.has(w));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const lowerEssay = normalizedEssay.toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const keywordHits = promptKeywords.filter((kw) =&gt; lowerEssay.includes(kw)).length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const isOffTopicTravel =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>/okinawa|pineapple|summer|trip/i.test(normalizedEssay) &amp;&amp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>!/skill|learn|study/i.test(prompt);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let contentScore = 3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let fitComment = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const checklistText = getTypeChecklistSummary(resolvedType);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (isOffTopicTravel || (promptKeywords.length &gt; 0 &amp;&amp; keywordHits === 0 &amp;&amp; countWords(normalizedEssay) &lt; 45)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contentScore = 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fitComment =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`【${resolvedType}の観点（${checklistText}）】\n` +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`・問いへの適合：設問の問いに直接答える内容になっておらず、別の出来事（旅行など）の話になっているため内容点をやや抑えました。\n` +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`・構成・具体例：まずは設問の問いに答える文を書き、そのあとに理由や具体例をつなげましょう。`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else if (keywordHits &gt;= 1 || /should|because|as a result|first|second/i.test(lowerEssay)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contentScore = matches.length &lt;= 1 ? 4 : 3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fitComment =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`【${resolvedType}の観点（${checklistText}）】\n` +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`・問いへの適合：設問の問いに対して自分の立場や考えを伝えています。\n` +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`・構成・具体例：${resolvedType}に沿った構成を意識できており、理由や具体例も読み取れます。`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contentScore = 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fitComment =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`【${resolvedType}の観点（${checklistText}）】\n` +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`・問いへの適合：問いへの答えがやや分かりにくいため、設問のテーマに直結する文を明確にしましょう。\n` +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`・構成・具体例：主張を支える理由や具体例を1つ以上添えるとより伝わります。`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (extraNotes &amp;&amp; extraNotes.trim()) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fitComment += `\n・指定された確認事項（${extraNotes.trim()}）：現在の語数は${countWords(normalizedEssay)}語です。指定条件を満たしているか確認しましょう。`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Gentle structure &amp; grammar score out of 6 (no spelling penalty)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let structureScore = 6 - Math.min(2, matches.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (countWords(normalizedEssay) &lt; 12) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>structureScore = Math.max(2, structureScore - 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>structureScore = Math.max(0, Math.min(6, structureScore));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalScore = contentScore + structureScore;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// High-school-friendly natural revised version</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let revised = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (isOffTopicTravel) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>revised =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>"I think the most important skill for high school students to learn today is communication skill. Sharing ideas clearly with others helps us solve problems together in school and future work. Practicing speaking and listening every day is a good first step.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else if (/smartphones/i.test(lowerEssay)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>revised =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>"I think high school students should not use smartphones during school hours. First, many students look at their phones in class and cannot concentrate on their studies. Second, students may send messages secretly instead of talking with friends at break time. For these reasons, schools should keep smartphones in bags during class.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else if (/sleep/i.test(lowerEssay)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>revised =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>"Many high school students do not get enough sleep because they stay up late watching videos or playing games. As a result, they feel very sleepy in the morning and sometimes miss breakfast. Therefore, managing nighttime habits is important for their health.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>revised = normalizedEssay;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>for (const item of matches) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>revised = revised.replace(item.original, item.fix);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Up to 4 improvements in Japanese</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const improvements = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const item of matches) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (improvements.length &lt; 3) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>improvements.push(`${item.original} → ${item.fix}：${item.note}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (isOffTopicTravel) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>improvements.unshift("設問の問いに直接答える文を最初の文に置き、テーマをそろえましょう。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else if (improvements.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>improvements.push("First, For example, Therefore などのつなぎ言葉を効果的に使うと流れがさらに明確になります。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (improvements.length &lt; 4) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>improvements.push("高校生が本番でも使えるシンプルで正確な文を意識し、理由や具体例をもう1つ補うとより説得力が出ます。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const encouragement =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>totalScore &gt;= 8</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>? "よく書けています！自信を持って次も書こう。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>: contentScore &lt;= 2</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>? "まずは問いに答える一文から書いてみよう！"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>: "一歩ずつ着実に書けています！次も挑戦しよう。";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>timestamp: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>prompt,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>selectedType,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>resolvedType,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>isAutoDetected: isAuto,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>extraNotes,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>totalScore,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contentScore,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>structureScore,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>segments,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>revised,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fitComment,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>improvements: improvements.slice(0, 4),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>encouragement</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Gemini AI Grader &amp; Handwriting OCR</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>async function runGeminiGrader({ prompt, selectedType, extraNotes, essay, apiKey }) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const systemInstruction = `あなたは日本の高校英語の添削指導者です。指定された採点・添削ルールに従って英作文を評価し、JSONスキーマのみで返答してください。</span></p>
+<p class="p1"><span class="s1">ルール：</span></p>
+<p class="p1"><span class="s1">- 合計10点満点（contentScore: 0〜4、structureScore: 0〜6、totalScore = contentScore + structureScore）。</span></p>
+<p class="p1"><span class="s1">- 高校生の英作文なので減点は甘めにし、スペルミス自体は減点しない。減点優先順位は 1.問いに答えていない 2.論理の不整合 3.文法ミス。</span></p>
+<p class="p1"><span class="s1">- 課題の種類が「自動判別（問いから判断）」の場合は、問いから9種類（意見型／賛否の伴う意見型／説明・描写型／グラフ説明型／比較型／対比型／原因・結果型／問題解決型／経験・物語型）のどれか1つを選び resolvedType に入れる。</span></p>
+<p class="p1"><span class="s1">- segments は原文を忠実に分解した配列とし、各要素は { "text": 文字列, "isError": 真偽値, "fix": 誤りの場合の修正案文字列（誤りでない場合は ""） } とする。</span></p>
+<p class="p1"><span class="s1">- revised は高校生が本番で再現できる自然な英語の修正版。</span></p>
+<p class="p1"><span class="s1">- fitComment は【問いへの適合度】の日本語コメント（種類別チェックリストに基づく。ユーザーが確認事項を指定した場合はそれを最優先で確認する）。</span></p>
+<p class="p1"><span class="s1">- improvements は【主な改善点】の日本語リスト（最大4つ）。</span></p>
+<p class="p1"><span class="s1">- encouragement は【コメント】として生徒への短い一言メッセージ（日本語30字程度）。</span></p>
+<p class="p1"><span class="s1">- fitComment, improvements, encouragement はすべて日本語で書き、英語の語句や表現に触れる部分のみ英語を示す。`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const userPrompt = `【課題の問い】${prompt}</span></p>
+<p class="p1"><span class="s1">【課題の種類指定】${selectedType}</span></p>
+<p class="p1"><span class="s1">【語数指定・追加の確認事項】${extraNotes || "特になし"}</span></p>
+<p class="p1"><span class="s1">【生徒の英文】</span></p>
+<p class="p1"><span class="s1">${essay}`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const payload = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contents: [{ parts: [{ text: userPrompt }] }],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>systemInstruction: { parts: [{ text: systemInstruction }] },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>generationConfig: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>responseMimeType: "application/json",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>responseSchema: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>type: "OBJECT",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>properties: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>resolvedType: { type: "STRING" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>contentScore: { type: "INTEGER" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>structureScore: { type: "INTEGER" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>totalScore: { type: "INTEGER" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>segments: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>type: "ARRAY",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>items: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>type: "OBJECT",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>properties: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>text: { type: "STRING" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>isError: { type: "BOOLEAN" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>fix: { type: "STRING" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>required: ["text", "isError", "fix"]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>revised: { type: "STRING" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>fitComment: { type: "STRING" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>improvements: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>type: "ARRAY",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>items: { type: "STRING" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>encouragement: { type: "STRING" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>required: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"resolvedType",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"contentScore",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"structureScore",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"totalScore",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"segments",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"revised",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"fitComment",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"improvements",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>"encouragement"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const data = await fetchWithRetry(apiUrl, payload);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!rawText) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>throw new Error("AIからの応答が空でした。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const parsed = JSON.parse(rawText);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const contentScore = Math.max(0, Math.min(4, Number(parsed.contentScore) || 0));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const structureScore = Math.max(0, Math.min(6, Number(parsed.structureScore) || 0));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const isAuto = selectedType === "自動判別（問いから判断）";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>timestamp: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>prompt,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>selectedType,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>resolvedType: parsed.resolvedType || detectEssayTypeFromPrompt(prompt),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>isAutoDetected: isAuto,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>extraNotes,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>totalScore: contentScore + structureScore,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contentScore,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>structureScore,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>segments:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Array.isArray(parsed.segments) &amp;&amp; parsed.segments.length &gt; 0</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>? parsed.segments</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>: [{ text: essay, isError: false, fix: "" }],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>revised: parsed.revised || essay,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>fitComment: parsed.fitComment || "",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>improvements: (Array.isArray(parsed.improvements) ? parsed.improvements : []).slice(0, 4),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>encouragement: parsed.encouragement || "よく頑張りました！次の課題にも挑戦しよう。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>async function runGeminiHandwritingOcr(base64Data, mimeType, apiKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const payload = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>contents: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>role: "user",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>parts: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>text: "画像内の手書き英文を丁寧に読み取ってください。生徒の筆跡を尊重し、スペルミスや文法ミスがあっても推測で勝手に正しいスペルや文法に直さず、書かれている通りに英文だけを出力してください。"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>inlineData: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>mimeType: mimeType || "image/jpeg",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>data: base64Data</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const data = await fetchWithRetry(apiUrl, payload);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!text) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>throw new Error("画像から英文を読み取れませんでした。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Rendering &amp; Clipboard Helpers</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function renderAnnotatedOriginal(container, segments) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>container.innerHTML = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>segments.forEach((seg) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (seg.isError) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const errSpan = document.createElement("span");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>errSpan.className = "font-bold";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>errSpan.style.color = "#FF0000";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>errSpan.textContent = seg.text;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const fixSpan = document.createElement("span");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fixSpan.className = "font-normal text-slate-900";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fixSpan.textContent = `（→${seg.fix}）`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>container.appendChild(errSpan);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>container.appendChild(fixSpan);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const normalSpan = document.createElement("span");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>normalSpan.className = "text-slate-900";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>normalSpan.textContent = seg.text;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>container.appendChild(normalSpan);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function formatResultForClipboard(res) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const headerLine = res.isAutoDetected</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>? `判定された課題の種類：${res.resolvedType}\n評価：${res.totalScore}/10（内容：${res.contentScore}/4、構造・文法：${res.structureScore}/6）`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>: `評価：${res.totalScore}/10（内容：${res.contentScore}/4、構造・文法：${res.structureScore}/6）`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const originalPlain = res.segments</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.map((s) =&gt; (s.isError ? `**${s.text}**（→${s.fix}）` : s.text))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.join("");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const improvementsText = res.improvements</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.map((item, idx) =&gt; `${idx + 1}. ${item}`)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.join("\n");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>headerLine,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"【原文】※赤字＝誤り箇所（括弧内→修正案）",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>originalPlain,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"【修正版】",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>res.revised,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"【問いへの適合度】",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>res.fitComment,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"【主な改善点】",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>improvementsText,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"【コメント】",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>res.encouragement</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>].join("\n");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function renderResult(res) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.currentResult = res;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (res.isAutoDetected) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.resAutoDetectedLabel.textContent = `判別された種類：${res.resolvedType}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.resAutoDetectedLabel.classList.remove("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.resAutoDetectedLabel.classList.add("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resTotalScore.textContent = String(res.totalScore);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resContentScore.textContent = String(res.contentScore);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resStructureScore.textContent = String(res.structureScore);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderAnnotatedOriginal(els.resOriginalAnnotated, res.segments);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resRevised.textContent = res.revised;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resFitComment.textContent = res.fitComment;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resImprovements.innerHTML = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>res.improvements.forEach((imp) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const li = document.createElement("li");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>li.textContent = imp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.resImprovements.appendChild(li);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resEncouragement.textContent = res.encouragement;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.copyBtnLabel.textContent = "結果をコピー";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resultSection.classList.remove("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.resultSection.scrollIntoView({ behavior: "smooth", block: "start" });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function renderHistory() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (state.history.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.historySection.classList.add("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.historySection.classList.remove("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.historyList.innerHTML = "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.history.forEach((item, index) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const btn = document.createElement("button");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btn.type = "button";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btn.className = "shrink-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-left transition";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btn.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="text-[11px] font-bold text-slate-800"&gt;#${index + 1} ・ ${item.totalScore}/10点&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-slate-500"&gt;${item.resolvedType}（${item.timestamp || ""}）&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btn.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderResult(item);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.historyList.appendChild(btn);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Event Listeners</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// -----------------------------------------------------------------------</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.apiDrawerToggle.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const expanded = els.apiDrawerToggle.getAttribute("aria-expanded") === "true";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.apiDrawerToggle.setAttribute("aria-expanded", String(!expanded));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.apiDrawerBody.classList.toggle("hidden", expanded);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.apiChevron.classList.toggle("rotate-180", !expanded);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.apiKeyInput.addEventListener("input", (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.apiKey = e.target.value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (state.apiKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>localStorage.setItem(STORAGE_KEYS.API_KEY, state.apiKey);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>localStorage.removeItem(STORAGE_KEYS.API_KEY);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (_e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Ignore storage error</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>syncModeBadge();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.clearApiKeyBtn.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.apiKey = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.apiKeyInput.value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>localStorage.removeItem(STORAGE_KEYS.API_KEY);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (_e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Ignore storage error</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>syncModeBadge();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.essayTextarea.addEventListener("input", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateWordCount();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>hideMessage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Sample Answer Presets (sets prompt, type, notes, and essay)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.querySelectorAll(".preset-btn").forEach((btn) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>btn.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const key = btn.getAttribute("data-preset");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const preset = PRESETS[key];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (!preset) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.promptInput.value = preset.prompt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.essayTypeSelect.value = preset.essayType;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.extraNotesInput.value = preset.extraNotes;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.essayTextarea.value = preset.essay;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>updateWordCount();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>hideMessage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showMessage(`${btn.querySelector("span").textContent} をセットしました。`, "success");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Image Selection -&gt; Preview + Automatic Handwriting Transcription</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.photoInput.addEventListener("change", async (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const file = e.target.files &amp;&amp; e.target.files[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!file) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>hideMessage();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const reader = new FileReader();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>reader.onload = async () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const dataUrl = String(reader.result || "");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.imagePreview.src = dataUrl;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.imagePreviewContainer.classList.remove("hidden");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const match = dataUrl.match(/^data:(.*?);base64,(.*)$/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const mimeType = (match &amp;&amp; match[1]) || file.type || "image/jpeg";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const base64Data = (match &amp;&amp; match[2]) || "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (state.apiKey &amp;&amp; base64Data) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>els.loadingBox.classList.remove("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>els.loadingText.textContent = "手書き英文を判読中...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const transcribed = await runGeminiHandwritingOcr(base64Data, mimeType, state.apiKey);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>els.essayTextarea.value = transcribed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>updateWordCount();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>els.ocrStatusText.textContent = "手書き英文を読み取りました（推測での勝手な修正は行っていません）。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>showMessage("画像から手書き英文を反映しました。", "success");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>showMessage(`画像判読に失敗しました：${err.message || "通信エラー"}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} finally {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>els.loadingBox.classList.add("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>els.loadingText.textContent = "添削・採点を作成中...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Demo fallback handwriting transcription on image selection</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const sampleText = HANDWRITING_DEMO_SAMPLES[state.ocrCounter % HANDWRITING_DEMO_SAMPLES.length];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>state.ocrCounter += 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>els.essayTextarea.value = sampleText;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateWordCount();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>els.ocrStatusText.textContent = "デモ判読で手書き英文を反映しました（スペルや文法はそのまま保持しています）。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showMessage("画像を選択し、手書き英文を原文のまま反映しました。", "success");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>reader.readAsDataURL(file);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.removeImageBtn.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.photoInput.value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.imagePreview.src = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.imagePreviewContainer.classList.add("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.ocrStatusText.textContent =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"※画像選択時に手書き英文を判読し、スペルや文法を勝手に直さずそのまま英文欄へ反映します。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Grade &amp; Correct Submission</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.gradeSubmitBtn.addEventListener("click", async () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>hideMessage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const prompt = els.promptInput.value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const selectedType = els.essayTypeSelect.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const extraNotes = els.extraNotesInput.value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const essay = els.essayTextarea.value.trim();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!prompt) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showMessage("「課題の問い（英文の設問）」を入力してください。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.promptInput.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!essay) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showMessage("添削する英文を入力するか、プリセット・画像から読み込んでください。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.essayTextarea.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.loadingBox.classList.remove("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.loadingText.textContent = "添削・採点を作成中...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>els.gradeSubmitBtn.disabled = true;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>let result;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (state.apiKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>result = await runGeminiGrader({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>prompt,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>selectedType,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>extraNotes,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>essay,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>apiKey: state.apiKey</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>await new Promise((r) =&gt; setTimeout(r, 300));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>result = runLocalGrader({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>prompt,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>selectedType,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>extraNotes,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>essay</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>state.history.unshift(result);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>state.history = state.history.slice(0, 15);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>saveHistory();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>renderHistory();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>renderResult(result);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (err) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showMessage(`添削中にエラーが発生しました：${err.message || "予期しないエラー"}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} finally {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.loadingBox.classList.add("hidden");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.gradeSubmitBtn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Copy Entire Result to Clipboard</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.copyResultBtn.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!state.currentResult) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const textToCopy = formatResultForClipboard(state.currentResult);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const tempTextarea = document.createElement("textarea");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tempTextarea.value = textToCopy;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tempTextarea.setAttribute("readonly", "");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tempTextarea.style.position = "fixed";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tempTextarea.style.left = "-9999px";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.body.appendChild(tempTextarea);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tempTextarea.select();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let copied = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>copied = document.execCommand("copy");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (_e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>copied = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.body.removeChild(tempTextarea);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (copied) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>els.copyBtnLabel.textContent = "コピー完了";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>els.copyBtnLabel.textContent = "結果をコピー";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}, 2000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showMessage("クリップボードへのコピーに失敗しました。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Clear History</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>els.clearHistoryBtn.addEventListener("click", () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.history = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>saveHistory();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderHistory();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Initialize app</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>loadPersistedState();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>updateWordCount();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>syncModeBadge();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>renderHistory();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>})();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
